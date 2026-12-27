@@ -1,4 +1,4 @@
-from generator.password_generator import (
+from password_generator import (
     generate_password,
     has_uppercase,
     has_number,
