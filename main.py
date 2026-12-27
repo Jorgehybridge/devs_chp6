@@ -1,5 +1,5 @@
 import sys
-from password_generator import generate_password
+from password_generator import
 
 
 def main():
