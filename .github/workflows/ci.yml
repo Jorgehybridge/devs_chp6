@@ -54,4 +54,4 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           push: true
-          tags: ghcr.io/{ github.actor }/devs_chp6:latest
+          tags: ghcr.io/jorgehybridge/devs_chp6:latest
