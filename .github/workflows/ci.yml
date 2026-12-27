@@ -21,7 +21,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: "3.13.7"
+          python-version: "3.13"
 
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
@@ -54,4 +54,4 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           push: true
-          tags: ghcr.io/{ github.actor }/generator_pass:latest
+          tags: ghcr.io/{ github.actor }/devs_chp6:latest
