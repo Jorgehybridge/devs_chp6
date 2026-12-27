@@ -1,36 +1,57 @@
-name: Run Tests
+name: CI/CD Pipeline
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 permissions:
   contents: read
   packages: write
 
 jobs:
-  test:
+  ci:
+    name: Run Lint & Tests
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code  
+      - name: Checkout code
         uses: actions/checkout@v3
+
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: "3.13"
+          python-version: "3.13.7"
+
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
+
       - name: Check linting
         run: flake8 .
+
       - name: Run tests
         run: pytest
+
+  cd:
+    name: Build & Push Docker Image
+    runs-on: ubuntu-latest
+    needs: ci   # solo corre si CI pasa
+
+    if: github.ref == 'refs/heads/main'   # solo en main
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
           push: true
-          tags: ghcr.io/jorgehybridge/devs_chp6:latest
+          tags: ghcr.io/{ github.actor }/generator_pass:latest
